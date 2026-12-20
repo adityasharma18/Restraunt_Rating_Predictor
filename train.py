@@ -313,6 +313,16 @@ def build_insights(df, X, trees, base, spec, results, n_test):
     }
 
 
+def split(n):
+    """Row indices: 80% train / 20% test, and train split again into fit / 15% validation."""
+    order = np.random.default_rng(SEED).permutation(n)
+    n_test = int(0.2 * n)
+    test, train = order[:n_test], order[n_test:]
+    n_val = int(0.15 * len(train))
+    val, fit = train[:n_val], train[n_val:]
+    return train, test, fit, val
+
+
 def main():
     df = load()
     spec = make_spec(df)
@@ -320,12 +330,8 @@ def main():
     y = df["Aggregate rating"].to_numpy(float)
     print(f"{len(df)} rated Indian restaurants, {X.shape[1]} features")
 
-    rng = np.random.default_rng(SEED)
-    order = rng.permutation(len(y))
-    n_test = int(0.2 * len(y))
-    test, train = order[:n_test], order[n_test:]
-    n_val = int(0.15 * len(train))
-    val, fit = train[:n_val], train[n_val:]
+    train, test, fit, val = split(len(y))
+    n_test = len(test)
 
     results = {}
 
