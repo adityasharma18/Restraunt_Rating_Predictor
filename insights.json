@@ -1,0 +1,458 @@
+{
+ "n_rows": 6504,
+ "n_test": 1300,
+ "mean_rating": 3.351,
+ "histogram": [
+  {
+   "rating": 1.8,
+   "n": 1
+  },
+  {
+   "rating": 1.9,
+   "n": 2
+  },
+  {
+   "rating": 2.0,
+   "n": 7
+  },
+  {
+   "rating": 2.1,
+   "n": 15
+  },
+  {
+   "rating": 2.2,
+   "n": 26
+  },
+  {
+   "rating": 2.3,
+   "n": 46
+  },
+  {
+   "rating": 2.4,
+   "n": 83
+  },
+  {
+   "rating": 2.5,
+   "n": 109
+  },
+  {
+   "rating": 2.6,
+   "n": 190
+  },
+  {
+   "rating": 2.7,
+   "n": 250
+  },
+  {
+   "rating": 2.8,
+   "n": 314
+  },
+  {
+   "rating": 2.9,
+   "n": 380
+  },
+  {
+   "rating": 3.0,
+   "n": 465
+  },
+  {
+   "rating": 3.1,
+   "n": 511
+  },
+  {
+   "rating": 3.2,
+   "n": 510
+  },
+  {
+   "rating": 3.3,
+   "n": 471
+  },
+  {
+   "rating": 3.4,
+   "n": 477
+  },
+  {
+   "rating": 3.5,
+   "n": 453
+  },
+  {
+   "rating": 3.6,
+   "n": 410
+  },
+  {
+   "rating": 3.7,
+   "n": 363
+  },
+  {
+   "rating": 3.8,
+   "n": 335
+  },
+  {
+   "rating": 3.9,
+   "n": 280
+  },
+  {
+   "rating": 4.0,
+   "n": 193
+  },
+  {
+   "rating": 4.1,
+   "n": 185
+  },
+  {
+   "rating": 4.2,
+   "n": 140
+  },
+  {
+   "rating": 4.3,
+   "n": 99
+  },
+  {
+   "rating": 4.4,
+   "n": 74
+  },
+  {
+   "rating": 4.5,
+   "n": 37
+  },
+  {
+   "rating": 4.6,
+   "n": 35
+  },
+  {
+   "rating": 4.7,
+   "n": 16
+  },
+  {
+   "rating": 4.8,
+   "n": 9
+  },
+  {
+   "rating": 4.9,
+   "n": 18
+  }
+ ],
+ "bands": [
+  {
+   "label": "Poor",
+   "min": 0.0,
+   "color": "#e5484d"
+  },
+  {
+   "label": "Average",
+   "min": 2.5,
+   "color": "#f76b15"
+  },
+  {
+   "label": "Good",
+   "min": 3.5,
+   "color": "#ffc53d"
+  },
+  {
+   "label": "Very Good",
+   "min": 4.0,
+   "color": "#46a758"
+  },
+  {
+   "label": "Excellent",
+   "min": 4.5,
+   "color": "#1f7a3a"
+  }
+ ],
+ "votes": [
+  {
+   "label": "4–10",
+   "mean": 2.963,
+   "n": 1051
+  },
+  {
+   "label": "11–25",
+   "mean": 3.107,
+   "n": 1203
+  },
+  {
+   "label": "26–50",
+   "mean": 3.231,
+   "n": 1038
+  },
+  {
+   "label": "51–100",
+   "mean": 3.363,
+   "n": 1057
+  },
+  {
+   "label": "101–250",
+   "mean": 3.564,
+   "n": 1128
+  },
+  {
+   "label": "251–500",
+   "mean": 3.808,
+   "n": 526
+  },
+  {
+   "label": "501–1,000",
+   "mean": 3.937,
+   "n": 266
+  },
+  {
+   "label": "1,000+",
+   "mean": 4.111,
+   "n": 235
+  }
+ ],
+ "cost": [
+  {
+   "label": "₹1–250",
+   "mean": 3.213,
+   "n": 941
+  },
+  {
+   "label": "₹251–500",
+   "mean": 3.22,
+   "n": 2399
+  },
+  {
+   "label": "₹501–750",
+   "mean": 3.302,
+   "n": 1316
+  },
+  {
+   "label": "₹751–1,000",
+   "mean": 3.484,
+   "n": 751
+  },
+  {
+   "label": "₹1,001–1,500",
+   "mean": 3.717,
+   "n": 568
+  },
+  {
+   "label": "₹1,501–2,500",
+   "mean": 3.736,
+   "n": 407
+  },
+  {
+   "label": "₹2,500+",
+   "mean": 3.734,
+   "n": 122
+  }
+ ],
+ "city": [
+  {
+   "label": "New Delhi",
+   "mean": 3.297,
+   "n": 4048
+  },
+  {
+   "label": "Gurgaon",
+   "mean": 3.331,
+   "n": 890
+  },
+  {
+   "label": "Noida",
+   "mean": 3.16,
+   "n": 696
+  },
+  {
+   "label": "Faridabad",
+   "mean": 3.103,
+   "n": 151
+  },
+  {
+   "label": "Other cities",
+   "mean": 3.918,
+   "n": 719
+  }
+ ],
+ "cuisines": [
+  {
+   "label": "European",
+   "mean": 3.912,
+   "n": 117
+  },
+  {
+   "label": "Asian",
+   "mean": 3.849,
+   "n": 181
+  },
+  {
+   "label": "Mexican",
+   "mean": 3.825,
+   "n": 123
+  },
+  {
+   "label": "Italian",
+   "mean": 3.707,
+   "n": 641
+  },
+  {
+   "label": "Continental",
+   "mean": 3.696,
+   "n": 683
+  },
+  {
+   "label": "Thai",
+   "mean": 3.69,
+   "n": 200
+  },
+  {
+   "label": "Cafe",
+   "mean": 3.622,
+   "n": 556
+  },
+  {
+   "label": "American",
+   "mean": 3.554,
+   "n": 216
+  },
+  {
+   "label": "Burger",
+   "mean": 3.523,
+   "n": 153
+  },
+  {
+   "label": "Desserts",
+   "mean": 3.504,
+   "n": 486
+  },
+  {
+   "label": "Finger Food",
+   "mean": 3.495,
+   "n": 101
+  },
+  {
+   "label": "Beverages",
+   "mean": 3.481,
+   "n": 162
+  },
+  {
+   "label": "Ice Cream",
+   "mean": 3.41,
+   "n": 158
+  },
+  {
+   "label": "Biryani",
+   "mean": 3.39,
+   "n": 124
+  },
+  {
+   "label": "Bakery",
+   "mean": 3.367,
+   "n": 516
+  },
+  {
+   "label": "Healthy Food",
+   "mean": 3.34,
+   "n": 133
+  },
+  {
+   "label": "North Indian",
+   "mean": 3.29,
+   "n": 2997
+  },
+  {
+   "label": "Mughlai",
+   "mean": 3.268,
+   "n": 791
+  },
+  {
+   "label": "Chinese",
+   "mean": 3.266,
+   "n": 2131
+  },
+  {
+   "label": "Street Food",
+   "mean": 3.265,
+   "n": 394
+  },
+  {
+   "label": "Fast Food",
+   "mean": 3.249,
+   "n": 1539
+  },
+  {
+   "label": "Pizza",
+   "mean": 3.242,
+   "n": 260
+  },
+  {
+   "label": "South Indian",
+   "mean": 3.232,
+   "n": 480
+  },
+  {
+   "label": "Mithai",
+   "mean": 3.139,
+   "n": 251
+  }
+ ],
+ "services": [
+  {
+   "label": "Table booking: Yes",
+   "mean": 3.55,
+   "n": 1064
+  },
+  {
+   "label": "Table booking: No",
+   "mean": 3.312,
+   "n": 5440
+  },
+  {
+   "label": "Online delivery: Yes",
+   "mean": 3.372,
+   "n": 2327
+  },
+  {
+   "label": "Online delivery: No",
+   "mean": 3.339,
+   "n": 4177
+  }
+ ],
+ "importance": [
+  {
+   "label": "Votes",
+   "value": 0.2422
+  },
+  {
+   "label": "Cuisines",
+   "value": 0.0986
+  },
+  {
+   "label": "City",
+   "value": 0.0433
+  },
+  {
+   "label": "Cost for two",
+   "value": 0.0419
+  },
+  {
+   "label": "Online delivery",
+   "value": 0.0221
+  },
+  {
+   "label": "Table booking",
+   "value": 0.0119
+  }
+ ],
+ "models": [
+  {
+   "label": "Linear, votes + cost (original)",
+   "rmse": 0.4471134725327602,
+   "mae": 0.3544825443335322,
+   "r2": 0.21835173234085115
+  },
+  {
+   "label": "Ridge, all features",
+   "rmse": 0.34966565450386217,
+   "mae": 0.25994762232209717,
+   "r2": 0.5219406576181862
+  },
+  {
+   "label": "Gradient-boosted trees",
+   "rmse": 0.336195549410554,
+   "mae": 0.2504871854670734,
+   "r2": 0.558063596690364
+  }
+ ]
+}

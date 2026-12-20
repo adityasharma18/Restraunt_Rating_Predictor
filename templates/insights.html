@@ -1,0 +1,183 @@
+{% extends "layout.html" %}
+
+{% block title %}Insights · Restaurant Rating Predictor{% endblock %}
+
+{% macro dot_plot(rows, title, caption) %}
+<figure class="card chart">
+    <figcaption>
+        <h2>{{ title }}</h2>
+        <p>{{ caption }}</p>
+    </figcaption>
+    <div class="dots" role="img" aria-label="{{ title }}. Average rating per group; the table below lists every value.">
+        <div class="dots-axis" aria-hidden="true">
+            <span></span>
+            <span class="axis-inner">
+                {% for t in ins.ticks %}
+                <span class="tick" style="left: {{ t.x }}%">{{ "%.1f"|format(t.value) }}</span>
+                {% endfor %}
+            </span>
+            <span></span>
+        </div>
+        {% for r in rows %}
+        <div class="dot-row" tabindex="0"
+             data-tip-value="{{ '%.2f'|format(r.mean) }}"
+             data-tip-label="{{ r.label }} · {{ '{:,}'.format(r.n) }} restaurants">
+            <span class="dot-label">{{ r.label }}</span>
+            <span class="dot-track">
+                {% for t in ins.ticks %}<i class="grid" style="left: {{ t.x }}%"></i>{% endfor %}
+                <i class="avg" style="left: {{ ins.mean_x }}%"></i>
+                <i class="dot" style="left: {{ r.x }}%"></i>
+            </span>
+            <span class="dot-value">{{ "%.2f"|format(r.mean) }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    <p class="chart-key"><i class="avg-key"></i>Average across all restaurants: {{ "%.2f"|format(ins.mean_rating) }}</p>
+    <details class="table-view">
+        <summary>Show as table</summary>
+        <table>
+            <thead><tr><th scope="col">Group</th><th scope="col">Average rating</th><th scope="col">Restaurants</th></tr></thead>
+            <tbody>
+                {% for r in rows %}
+                <tr><td>{{ r.label }}</td><td>{{ "%.2f"|format(r.mean) }}</td><td>{{ "{:,}".format(r.n) }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </details>
+</figure>
+{% endmacro %}
+
+{% block content %}
+    <header class="hero">
+        <h1>What drives a restaurant's rating?</h1>
+        <p class="lede">
+            Patterns across {{ "{:,}".format(ins.n_rows) }} rated restaurants in India from the Zomato dataset,
+            and what the model learned from them.
+        </p>
+    </header>
+
+    <main class="insights">
+        <figure class="card chart wide">
+            <figcaption>
+                <h2>Most restaurants land between 3.0 and 3.9</h2>
+                <p>Number of restaurants at each rating. Zomato's labels are marked underneath.</p>
+            </figcaption>
+            <div class="hist" role="img" aria-label="Histogram of ratings from {{ ins.columns[0].rating }} to {{ ins.columns[-1].rating }}; the table below lists every value.">
+                {% for c in ins.columns %}
+                <div class="col" tabindex="0"
+                     data-tip-value="{{ '{:,}'.format(c.n) }} restaurants"
+                     data-tip-label="Rated {{ '%.1f'|format(c.rating) }}">
+                    <span style="height: {{ c.h }}%"></span>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="hist-ticks">
+                {% for c in ins.columns %}
+                <span>{% if c.rating in ins.hist_ticks %}{{ "%.1f"|format(c.rating) }}{% endif %}</span>
+                {% endfor %}
+            </div>
+            <div class="spans">
+                {% for s in ins.spans %}
+                <span style="width: {{ s.w }}%">{{ s.label }}</span>
+                {% endfor %}
+            </div>
+            <details class="table-view">
+                <summary>Show as table</summary>
+                <table>
+                    <thead><tr><th scope="col">Rating</th><th scope="col">Restaurants</th></tr></thead>
+                    <tbody>
+                        {% for c in ins.columns %}
+                        <tr><td>{{ "%.1f"|format(c.rating) }}</td><td>{{ "{:,}".format(c.n) }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </details>
+        </figure>
+
+        {{ dot_plot(ins.votes, "More votes, higher ratings",
+                    "Average rating by number of votes. The climb is steady all the way from 4 votes to over 1,000.") }}
+
+        {{ dot_plot(ins.cost, "Pricier places rate higher, up to about ₹1,500",
+                    "Average rating by cost for two. Past ₹1,500 the average stops rising.") }}
+
+        {{ dot_plot(ins.city, "Outside Delhi NCR, ratings run higher",
+                    "Average rating by city. The dataset has only about 20 restaurants for most other cities, so read that row with care.") }}
+
+        {{ dot_plot(ins.services, "Table booking matters more than delivery",
+                    "Average rating with and without each service.") }}
+
+        <div class="wide">
+        {{ dot_plot(ins.cuisines, "European and Asian food rate highest, mithai lowest",
+                    "Average rating of restaurants serving each cuisine. A restaurant counts once for every cuisine it serves.") }}
+        </div>
+
+        <figure class="card chart">
+            <figcaption>
+                <h2>Votes drive the model most</h2>
+                <p>How far each input moves a prediction, on average across all restaurants (in rating points).</p>
+            </figcaption>
+            <div class="hbars">
+                {% for r in ins.importance %}
+                <div class="hbar-row" tabindex="0"
+                     data-tip-value="±{{ '%.3f'|format(r.value) }}"
+                     data-tip-label="{{ r.label }}: average shift in predicted rating">
+                    <span class="hbar-label">{{ r.label }}</span>
+                    <span class="hbar-track"><span style="width: {{ r.w }}%"></span></span>
+                    <span class="hbar-value">{{ "%.2f"|format(r.value) }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            <details class="table-view">
+                <summary>Show as table</summary>
+                <table>
+                    <thead><tr><th scope="col">Input</th><th scope="col">Average shift</th></tr></thead>
+                    <tbody>
+                        {% for r in ins.importance %}<tr><td>{{ r.label }}</td><td>{{ "%.3f"|format(r.value) }}</td></tr>{% endfor %}
+                    </tbody>
+                </table>
+            </details>
+        </figure>
+
+        <figure class="card chart">
+            <figcaption>
+                <h2>Boosted trees beat the original model</h2>
+                <p>R² on {{ "{:,}".format(ins.n_test) }} restaurants none of the models saw. Higher is better; 1.0 would be perfect.</p>
+            </figcaption>
+            <div class="hbars">
+                {% for m in ins.models %}
+                <div class="hbar-row {% if loop.last %}best{% endif %}" tabindex="0"
+                     data-tip-value="R² {{ '%.3f'|format(m.r2) }}"
+                     data-tip-label="{{ m.label }} · average error ±{{ '%.2f'|format(m.mae) }}">
+                    <span class="hbar-label">{{ m.label }}</span>
+                    <span class="hbar-track"><span style="width: {{ m.w }}%"></span></span>
+                    <span class="hbar-value">{{ "%.2f"|format(m.r2) }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            <details class="table-view">
+                <summary>Show as table</summary>
+                <table>
+                    <thead><tr><th scope="col">Model</th><th scope="col">R²</th><th scope="col">RMSE</th><th scope="col">MAE</th></tr></thead>
+                    <tbody>
+                        {% for m in ins.models %}
+                        <tr><td>{{ m.label }}</td><td>{{ "%.3f"|format(m.r2) }}</td><td>{{ "%.3f"|format(m.rmse) }}</td><td>{{ "%.3f"|format(m.mae) }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </details>
+        </figure>
+
+        <p class="footnote wide">
+            These averages describe the data. They show what goes together with higher ratings, not what causes them.
+        </p>
+    </main>
+
+    <div class="tooltip" id="tooltip" role="tooltip" hidden>
+        <strong></strong>
+        <span></span>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='charts.js') }}"></script>
+{% endblock %}
